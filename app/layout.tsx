@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/archivo/standard.css";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource/space-mono/latin-700.css";
+import "lenis/dist/lenis.css";
 import "./globals.css";
+import "./sections.css";
+import "./about.css";
+import "./work.css";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 
 export const metadata: Metadata = {
-  title: "yedhu.codes | Automation Engineer & Full-Stack Developer",
+  title: "Yedhu Krishnan | Software Engineer at Raintech Software Pvt Ltd",
   description:
-    "Freelance Automation Engineer and Full-Stack Developer specializing in building automation systems, web applications, and business tools that solve real-world problems.",
+    "Yedhu Krishnan builds point-of-sale software, WhatsApp workflows and desktop apps. Explore his projects and source code.",
   keywords: [
     "automation engineer",
     "full-stack developer",
-    "freelance developer",
+    "software engineer",
     "n8n automation",
     "Python developer",
     "Flask Django",
@@ -21,16 +28,16 @@ export const metadata: Metadata = {
   creator: "Yedhu Krishnan",
   openGraph: {
     type: "website",
-    title: "yedhu.codes | Automation Engineer & Full-Stack Developer",
+    title: "Yedhu Krishnan | Software Engineer at Raintech Software Pvt Ltd",
     description:
-      "I build automation systems, web applications, and business tools that solve real-world problems.",
+      "Yedhu Krishnan builds point-of-sale software, WhatsApp workflows and desktop apps. Explore his projects and source code.",
     siteName: "yedhu.codes",
   },
   twitter: {
     card: "summary_large_image",
-    title: "yedhu.codes | Automation Engineer & Full-Stack Developer",
+    title: "Yedhu Krishnan | Software Engineer at Raintech Software Pvt Ltd",
     description:
-      "I build automation systems, web applications, and business tools that solve real-world problems.",
+      "Yedhu Krishnan builds point-of-sale software, WhatsApp workflows and desktop apps. Explore his projects and source code.",
   },
 };
 
@@ -43,14 +50,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
       <body>
         <ThemeProvider>
           <SmoothScrolling>{children}</SmoothScrolling>
@@ -59,4 +58,3 @@ export default function RootLayout({
     </html>
   );
 }
-

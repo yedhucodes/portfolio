@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
 
@@ -13,10 +13,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
-    const saved = localStorage.getItem("theme") as Theme | null;
-    const initial = saved ?? "dark";
-    setTheme(initial);
-    document.documentElement.setAttribute("data-theme", initial);
+    const frame = requestAnimationFrame(() => {
+      const theme =
+        localStorage.getItem("theme") === "light" ? "light" : "dark";
+      setTheme(theme);
+      document.documentElement.dataset.theme = theme;
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   const toggle = () => {

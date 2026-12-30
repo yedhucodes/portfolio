@@ -1,0 +1,221 @@
+#about {
+  overflow: clip;
+  background: radial-gradient(ellipse at 20% 60%, #9360ff0c, transparent 56%);
+}
+.bio {
+  display: grid;
+  grid-template-columns: minmax(0, 43%) minmax(0, 1fr);
+  align-items: center;
+  gap: 8%;
+}
+.portrait {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 530px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  transform: rotate(-3deg);
+  background: #b397ff;
+  border: 3px solid var(--black);
+  box-shadow:
+    10px 10px var(--lime),
+    13px 13px var(--black);
+  user-select: none;
+}
+.portrait-print {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-image: radial-gradient(circle, #2e145c43 1px, transparent 1.35px);
+  background-size: 12px 12px;
+}
+.portrait-sun {
+  position: absolute;
+  width: 79%;
+  aspect-ratio: 1;
+  left: 10.5%;
+  top: 13%;
+  border-radius: 50%;
+  border: 3px solid var(--black);
+  background: var(--lime);
+}
+.portrait img {
+  object-fit: cover;
+  filter: grayscale(1);
+}
+.portrait[data-ready] img {
+  opacity: 0;
+}
+.portrait canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.portrait-stars {
+  position: absolute;
+  top: 8%;
+  right: 8%;
+  color: var(--black);
+  font: 900 clamp(48px, 6.1vw, 90px) / 1 sans-serif;
+  transform: rotate(10deg);
+  pointer-events: none;
+}
+.portrait-stars::before,
+.portrait-stars::after {
+  content: "✦";
+  position: absolute;
+  font-size: 0.43em;
+  top: -12%;
+  left: -26%;
+}
+.portrait-stars::after {
+  font-size: 0.67em;
+  top: 115%;
+  left: -400%;
+  color: #f8f7ef;
+}
+.bio-copy h2 {
+  line-height: 0.95;
+  font-size: clamp(54px, 6.6vw, 104px);
+  margin: 0 0 0.45em;
+}
+.bio-copy h2 span {
+  position: relative;
+  display: inline-block;
+}
+.bio-copy h2 span::after {
+  content: "";
+  position: absolute;
+  inset: 97% -2% auto -4%;
+  height: 0.15em;
+  background: var(--purple);
+  clip-path: polygon(
+    0% 47%,
+    23% 16%,
+    57% 0,
+    93% 11%,
+    100% 28%,
+    98% 52%,
+    55% 37%,
+    22% 50%,
+    2% 89%
+  );
+  transform-origin: left;
+  transform: rotate(-3deg);
+}
+.bio-copy p {
+  font-size: clamp(16px, 1.21vw, 18px);
+  line-height: 1.6;
+  max-width: 56ch;
+}
+.bio-copy .bio-lead {
+  font-size: clamp(21px, 2vw, 32px);
+  font-weight: 650;
+  letter-spacing: -0.034em;
+  line-height: 1.28;
+  color: var(--ink);
+  margin-top: 0;
+  margin-bottom: 0.8em;
+  max-width: 37ch;
+}
+.bio-lead strong {
+  color: var(--purple);
+  font-weight: 800;
+}
+.bio .actions {
+  margin-top: clamp(24px, 2.4vw, 38px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait[data-entered] {
+    animation: print-in 0.83s cubic-bezier(0.22, 0.83, 0.35, 1) backwards;
+  }
+  .portrait[data-entered] + .bio-copy > * {
+    animation: bio-rise 0.7s var(--reveal-delay, 0s)
+      cubic-bezier(0.16, 0.78, 0.24, 1) backwards;
+  }
+  .portrait[data-entered] + .bio-copy h2 span::after {
+    animation: mark-in 0.5s 0.32s backwards;
+  }
+  .bio-copy > :nth-child(2) {
+    --reveal-delay: 0.09s;
+  }
+  .bio-copy > :nth-child(3) {
+    --reveal-delay: 0.17s;
+  }
+  .bio-copy > :nth-child(4) {
+    --reveal-delay: 0.23s;
+  }
+  .bio-copy .actions {
+    --reveal-delay: 0.31s;
+  }
+}
+@keyframes print-in {
+  from {
+    opacity: 0;
+    transform: translate(-6%, 9%) rotate(-10deg) scale(0.9);
+  }
+}
+@keyframes bio-rise {
+  from {
+    opacity: 0;
+    transform: translateY(42px);
+  }
+}
+@keyframes mark-in {
+  from {
+    transform: rotate(-3deg) scaleX(0);
+  }
+}
+@media (max-width: 1020px) {
+  .bio {
+    grid-template-columns: 40% minmax(0, 1fr);
+    gap: 7%;
+  }
+  .bio .actions {
+    gap: 14px;
+  }
+  .bio .btn {
+    padding-inline: 14px;
+    font-size: 15px;
+    gap: 7px;
+  }
+}
+@media (max-width: 760px) {
+  .bio {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+  .portrait {
+    width: min(92%, 430px);
+    box-shadow:
+      6px 6px var(--lime),
+      9px 9px var(--black);
+  }
+  .bio-copy h2 {
+    font-size: clamp(50px, 15vw, 80px);
+  }
+  .bio-copy .bio-lead {
+    font-size: clamp(21px, 5.9vw, 26px);
+  }
+  .bio .btn {
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .bio .btn {
+    font-size: 13px;
+    padding-inline: 8px;
+    gap: 5px;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .portrait[data-entered] + .bio-copy > :is(h2, p) {
+      animation: bio-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}

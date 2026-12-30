@@ -1,160 +1,92 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { motion, useScroll } from "framer-motion";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
 
-const navLinks = [
-  { href: "#about",    label: "About" },
-  { href: "#skills",   label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#services", label: "Services" },
-  { href: "#hobbies",  label: "Hobbies" },
-  { href: "#contact",  label: "Contact" },
-];
+const links = ["Home", "Projects", "About", "Skills", "Experience", "Services"];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
   const { theme, toggle } = useTheme();
-  const isDark = theme === "dark";
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("home");
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const sections = document.querySelectorAll("main section[id]");
+    function track() {
+      let current = "home";
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= 140) current = section.id;
+      }
+      setActive(current);
+    }
+    track();
+    window.addEventListener("scroll", track, { passive: true });
+    return () => window.removeEventListener("scroll", track);
   }, []);
 
-  const navBg = scrolled
-    ? (isDark ? "rgba(17,17,17,0.97)" : "rgba(255,255,255,0.97)")
-    : "transparent";
-
   return (
-    <header style={{
-      position: "fixed", top: 0, left: 0, right: 0, zIndex: 50,
-      background: navBg,
-      backdropFilter: scrolled ? "blur(10px)" : "none",
-      borderBottom: scrolled ? `2px solid var(--border-color)` : "none",
-      transition: "all 0.3s ease",
-    }}>
-      <nav style={{
-        maxWidth: 1200, margin: "0 auto", padding: "0 1.5rem",
-        display: "flex", alignItems: "center", justifyContent: "space-between",
-        height: 68,
-      }}>
-        {/* Logo */}
-        <a href="#" style={{ textDecoration: "none" }}>
-          <div style={{
-            background: "var(--accent)", color: "#0a0a0a",
-            padding: "4px 12px", display: "inline-block",
-            fontFamily: "'Space Grotesk', sans-serif",
-            fontWeight: 900, fontSize: "1.2rem",
-            letterSpacing: "-0.02em",
-          }}>YEDHU.CODES</div>
+    <header
+      onKeyDown={(e) => {
+        if (e.key === "Escape") setOpen(false);
+      }}
+    >
+      <motion.div
+        className="progress"
+        aria-hidden="true"
+        style={{ scaleX: scrollYProgress }}
+      />
+      <div className="wrap bar">
+        <a
+          className="logo"
+          href="#home"
+          onClick={() => setOpen(false)}
+          aria-label="Yedhu Krishnan home"
+        >
+          YK<span>.</span>
         </a>
-
-        {/* Desktop Nav */}
-        <ul style={{ display: "flex", alignItems: "center", gap: 2, listStyle: "none" }} className="desktop-nav">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} style={{
-                fontFamily: "'Space Grotesk', sans-serif",
-                fontWeight: 600, fontSize: "0.8rem",
-                letterSpacing: "0.06em", textTransform: "uppercase",
-                color: "var(--text-muted)", textDecoration: "none",
-                padding: "8px 14px", display: "block",
-                transition: "color 0.15s",
-              }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--text-primary)")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}
-              >{link.label}</a>
-            </li>
+        <nav id="navigation" className={open ? "open" : ""}>
+          {links.map((label) => (
+            <a
+              key={label}
+              href={"#" + label.toLowerCase()}
+              onClick={() => setOpen(false)}
+              aria-current={
+                active === label.toLowerCase() ? "location" : undefined
+              }
+            >
+              {label}
+            </a>
           ))}
-        </ul>
-
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }} className="desktop-nav">
-          {/* Dark mode toggle */}
-          <button onClick={toggle} aria-label="Toggle theme" style={{
-            width: 38, height: 38,
-            background: "var(--card-bg)",
-            border: `2px solid var(--border-color)`,
-            display: "flex", alignItems: "center", justifyContent: "center",
-            cursor: "pointer", color: "var(--text-primary)",
-            transition: "all 0.15s",
-          }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "var(--text-primary)"; (e.currentTarget as HTMLElement).style.color = "var(--bg)"; }}
-            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "var(--card-bg)"; (e.currentTarget as HTMLElement).style.color = "var(--text-primary)"; }}
+        </nav>
+        <div className="controls">
+          <button
+            className="square"
+            onClick={toggle}
+            aria-label={theme === "dark" ? "Use light theme" : "Use dark theme"}
           >
-            {isDark ? <Sun size={16} /> : <Moon size={16} />}
+            {theme === "dark" ? <Sun /> : <Moon />}
           </button>
-
-          {/* CTA */}
-          <a href="#contact" style={{
-            display: "inline-flex", alignItems: "center",
-            background: "var(--accent)", color: "#0a0a0a",
-            padding: "8px 20px",
-            fontFamily: "'Space Grotesk', sans-serif",
-            fontWeight: 800, fontSize: "0.85rem",
-            letterSpacing: "0.04em", textTransform: "uppercase",
-            textDecoration: "none", cursor: "pointer",
-            transition: "all 0.15s",
-          }}
-            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#fff"; }}
-            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "var(--accent)"; }}
-          >Hire Me</a>
-        </div>
-
-        {/* Mobile row */}
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }} className="mobile-controls">
-          <button onClick={toggle} aria-label="Toggle theme" style={{
-            width: 36, height: 36, background: "transparent",
-            border: `2px solid var(--border-color)`,
-            display: "flex", alignItems: "center", justifyContent: "center",
-            cursor: "pointer", color: "var(--text-primary)",
-          }}>
-            {isDark ? <Sun size={15} /> : <Moon size={15} />}
-          </button>
-          <button style={{ background: "none", border: `2px solid var(--border-color)`, padding: "6px", cursor: "pointer", color: "var(--text-primary)" }}
-            onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          <a
+            className="btn primary"
+            href="#contact"
+            onClick={() => setOpen(false)}
+          >
+            Contact <ArrowUpRight />
+          </a>
+          <button
+            className="square menu"
+            aria-label="Toggle navigation"
+            aria-expanded={open}
+            aria-controls="navigation"
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X /> : <Menu />}
           </button>
         </div>
-      </nav>
-
-      {/* Mobile Menu */}
-      {menuOpen && (
-        <div style={{
-          background: "var(--bg)", borderTop: `2px solid var(--border-color)`,
-          padding: "1rem 1.5rem",
-        }}>
-          {navLinks.map((link) => (
-            <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)} style={{
-              display: "block", padding: "10px 0",
-              fontFamily: "'Space Grotesk', sans-serif",
-              fontWeight: 700, fontSize: "0.85rem",
-              letterSpacing: "0.06em", textTransform: "uppercase",
-              color: "var(--text-primary)", textDecoration: "none",
-              borderBottom: `1px solid var(--border-light)`,
-            }}>{link.label}</a>
-          ))}
-          <a href="#contact" onClick={() => setMenuOpen(false)} style={{
-            display: "flex", marginTop: "1rem", justifyContent: "center",
-            background: "var(--accent)", color: "#0a0a0a",
-            padding: "12px",
-            fontFamily: "'Space Grotesk', sans-serif", fontWeight: 800,
-            fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.06em",
-            textDecoration: "none", transition: "all 0.15s"
-          }}
-             onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#fff"; }}
-             onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "var(--accent)"; }}
-          >Hire Me</a>
-        </div>
-      )}
-
-      <style dangerouslySetInnerHTML={{ __html: `
-        @media (max-width: 768px) { .desktop-nav { display: none !important; } }
-        @media (min-width: 769px) { .mobile-controls { display: none !important; } }
-      ` }} />
+      </div>
     </header>
   );
 }
