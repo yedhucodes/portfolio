@@ -1,7 +1,8 @@
 ﻿import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: process.env.npm_lifecycle_event === "build:static" ? "export" : undefined,
+  // Cloudflare Workers serves the exported files from out/.
+  output: process.env.npm_lifecycle_event === "build:server" ? undefined : "export",
   poweredByHeader: false,
   turbopack: { root: process.cwd() },
   devIndicators: false,

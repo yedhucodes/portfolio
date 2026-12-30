@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:static": "next build",
+    "build:static": "npm run build",
+    "build:server": "next build",
     "start": "next start",
     "lint": "eslint"
   },
